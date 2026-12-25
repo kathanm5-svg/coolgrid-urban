@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoolGrid — Urban Heat Island &amp; Shade-Corridor Microclimate Solver | UrbanForge</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-mark">CG</div>
+      <div>
+        <h1>CoolGrid <span class="badge">UrbanForge · Sustainable Cities Prototype</span></h1>
+        <p class="subtitle">2D Finite-Difference Urban Surface Energy Balance, Cool-Roof Albedo &amp; Stormwater Retrofit Simulator</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" id="presetHeatBtn" class="btn-sec">Load Asphalt Baseline</button>
+      <button type="button" id="presetRetrofitBtn" class="btn-pri">Apply Green Corridor Retrofit</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-strip">
+      <div class="kpi-card"><span>Avg Peak Surface Temp</span><strong id="kpiAvgT">-- °C</strong></div>
+      <div class="kpi-card accent"><span>Heat Reduction vs Asphalt</span><strong id="kpiDeltaT">-- °C</strong></div>
+      <div class="kpi-card"><span>Est. Peak Cooling Saved</span><strong id="kpiKwh">-- kWh/day</strong></div>
+      <div class="kpi-card"><span>Stormwater Absorbed</span><strong id="kpiWater">-- %</strong></div>
+    </section>
+
+    <div class="main-grid">
+      <section class="card">
+        <div class="card-head">
+          <h2>Interactive 16×12 City-Block Thermal Grid</h2>
+          <span class="muted">Click or drag cells to paint land-use interventions</span>
+        </div>
+        <div class="palette" role="radiogroup" aria-label="Surface material brush">
+          <button type="button" class="brush active" data-type="asphalt">🛣 Dark Asphalt (α=0.10)</button>
+          <button type="button" class="brush" data-type="roof">🏢 Standard Roof (α=0.20)</button>
+          <button type="button" class="brush" data-type="coolroof">⬜ Cool Roof (α=0.72)</button>
+          <button type="button" class="brush" data-type="canopy">🌳 Tree Canopy (ET+Shade)</button>
+          <button type="button" class="brush" data-type="permeable">💧 Permeable Park</button>
+        </div>
+        <canvas id="gridCanvas" width="640" height="480" role="img" aria-label="2D urban surface temperature heatmap"></canvas>
+        <div class="scale-bar">
+          <span>26°C (Cool)</span>
+          <div class="grad"></div>
+          <span>54°C (Extreme Heat Island)</span>
+        </div>
+      </section>
+
+      <aside class="right-stack">
+        <div class="card">
+          <h3>Microclimate Physics Model</h3>
+          <p class="muted" style="margin:6px 0 10px;">
+            Each 25m×25m cell computes steady-state peak summer surface temperature from solar irradiance (<code>920 W/m²</code>), surface albedo <code>α</code>, evapotranspiration cooling, and 2D Laplacian lateral heat diffusion (<code>18 iterations</code>).
+          </p>
+          <div id="mixSummary" class="mix-list"></div>
+          <div class="btn-row">
+            <button type="button" id="exportBriefBtn" class="btn-pri">Export Retrofit Brief (.md)</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Prototype Scope &amp; Synthetic Assumptions</h3>
+          <p class="muted" style="margin-top:6px;">
+            CoolGrid is an educational engineering simulation using representative urban thermal parameters (albedo, cooling offset, runoff permeability) rather than site-specific LiDAR or municipal SCADA feeds.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
